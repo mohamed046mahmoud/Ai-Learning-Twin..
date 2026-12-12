@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta id="pageDescription" name="description"
+        content="AI Learning Twin — ملف تعلم يساعد على متابعة مهارات الطفل وتقدمه." />
+    <title>AI Learning Twin</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <button class="brand" id="homeBtn" type="button" aria-label="العودة للرئيسية" data-i18n-label="homeLabel">
+                <span class="brand-mark" aria-hidden="true">AI</span>
+                <span class="brand-copy">
+                    <strong>AI Learning Twin</strong>
+                    <small data-i18n="brandSubtitle"> AI Learning Twin</small>
+                </span>
+            </button>
+            <div class="nav-actions">
+                <button id="learningTwinBtn" class="twin-nav-button" type="button" data-i18n="twinNav">ملف التوأم
+                    التعليمي</button>
+                <button id="languageToggleBtn" class="language-toggle" type="button" lang="en"
+                    aria-label="Switch to English">English</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- شريط التنقل (Breadcrumb) -->
+        <nav id="breadcrumb" class="breadcrumb"></nav>
+
+        <!-- 1. عرض المواد -->
+        <section id="subjectsView" class="view active">
+            <div class="hero">
+                <div class="hero-copy">
+                    <span class="eyebrow" data-i18n="heroEyebrow">منصة دراسية متكاملة</span>
+                    <h1 data-i18n="heroTitle">ابدأ رحلتك التعليمية</h1>
+                    <p data-i18n="heroDescription">اختر المادة، وتدرج عبر الشابترات والدروس، ثم قيّم فهمك باختبارات
+                        قصيرة.</p>
+                </div>
+                <div class="hero-stat">
+                    <strong>4</strong>
+                    <span data-i18n="subjectCount">مواد دراسية</span>
+                </div>
+            </div>
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker" data-i18n="library">المكتبة الدراسية</span>
+                    <h2 data-i18n="subjectsHeading">المواد الدراسية</h2>
+                </div>
+                <p data-i18n="subjectsHint">اختر المادة لعرض الشابترات والدروس</p>
+            </div>
+            <div id="subjectsGrid" class="grid"></div>
+        </section>
+
+        <section id="learningTwinView" class="view">
+            <div class="view-top twin-view-heading">
+                <div>
+                    <span class="section-kicker" data-i18n="twinEyebrow">ملف تعلم الطفل</span>
+                    <h1 data-i18n="twinTitle">AI Learning Twin</h1>
+                    <p data-i18n="twinIntro">مؤشرات التعلم من نتائج الاختبارات المحفوظة على هذا الجهاز.</p>
+                </div>
+                <button id="backFromTwinBtn" class="btn btn-secondary" data-i18n="backToLearning">العودة للتعلم</button>
+            </div>
+
+            <div id="twinMetrics" class="grid twin-metrics"></div>
+
+            <div class="twin-panels">
+                <section class="card twin-panel">
+                    <h2 data-i18n="skillLevels">مستوى المهارات</h2>
+                    <div id="twinSkills"></div>
+                </section>
+                <section class="card twin-panel">
+                    <h2 data-i18n="progressOverTime">تطور الأداء عبر الزمن</h2>
+                    <div id="twinProgress"></div>
+                </section>
+                <section class="card twin-panel">
+                    <h2 data-i18n="recurringErrors">الأخطاء المتكررة</h2>
+                    <div id="twinErrors"></div>
+                </section>
+                <section class="card twin-panel">
+                    <h2 data-i18n="teachingEffectiveness">أسلوب الشرح الأكثر فاعلية</h2>
+                    <div id="twinTeachingStyle"></div>
+                </section>
+                <section class="card twin-panel">
+                    <h2 data-i18n="retention">الاحتفاظ بالمعلومات</h2>
+                    <div id="twinRetention"></div>
+                </section>
+            </div>
+
+            <p id="profileStorageNotice" class="storage-notice" role="status"></p>
+            <button id="clearLearningDataBtn" class="btn btn-secondary clear-learning-data"
+                data-i18n="clearLearningData">
+
+            </button>
+        </section>
+
+        <!-- 2. عرض الشابترات داخل المادة -->
+        <section id="chaptersView" class="view">
+            <div class="view-top">
+                <button id="backToSubjectsBtn" class="btn btn-secondary" data-i18n="backToSubjects">← الرجوع
+                    للمواد</button>
+                <h2 id="currentSubjectTitle"></h2>
+            </div>
+            <div id="chaptersGrid" class="grid"></div>
+        </section>
+
+        <!-- 3. عرض الدروس داخل الشابتر -->
+        <section id="lessonsView" class="view">
+            <div class="view-top">
+                <button id="backToChaptersBtn" class="btn btn-secondary" data-i18n="backToChapters">← الرجوع
+                    للشابترات</button>
+                <h2 id="currentChapterTitle"></h2>
+            </div>
+            <div id="lessonsList" class="lessons-list"></div>
+        </section>
+
+        <!-- 4. عرض الدرس (فيديو + اختبار تفاعلي) -->
+        <section id="lessonDetailView" class="view">
+            <div class="view-top">
+                <button id="backToLessonsBtn" class="btn btn-secondary" data-i18n="backToLessons">← الرجوع
+                    للدروس</button>
+                <h2 id="currentLessonTitle"></h2>
+            </div>
+
+            <div id="lessonVideoWrapper" class="video-wrapper hidden">
+                <video id="lessonVideo" controls preload="metadata">
+                    <span data-i18n="videoUnsupported">متصفحك لا يدعم تشغيل الفيديو.</span>
+                </video>
+            </div>
+
+            <div class="lesson-summary card">
+                <h3 data-i18n="lessonSummary">ملخص الدرس</h3>
+                <p id="lessonDescription"></p>
+            </div>
+
+            <!-- قسم الاختبار التفاعلي -->
+            <div class="quiz-box card">
+                <h3 data-i18n="quizHeading">اختبر فهمك للدرس</h3>
+                <button id="startQuizBtn" class="btn btn-primary" data-i18n="startQuiz">ابدأ الاختبار (10
+                    أسئلة)</button>
+                <div id="quizPanel" class="quiz-panel hidden">
+                    <div id="quizContainer"></div>
+                    <div class="quiz-actions">
+                        <button id="submitQuizBtn" class="btn btn-primary" data-i18n="submitQuiz">عرض النتيجة
+                            والتقييم</button>
+                        <button id="retakeQuizBtn" class="btn btn-secondary quiz-retake hidden"
+                            data-i18n="retakeQuiz" type="button">إعادة الاختبار</button>
+                    </div>
+                    <div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div>
+                    <div id="learningStyleFeedback" class="learning-style-feedback hidden">
+                        <p data-i18n="styleFeedbackPrompt">أي طريقة ساعدتك أكثر في هذا الدرس؟</p>
+                        <div class="learning-style-options">
+                            <button class="learning-style-option" type="button"
+                                data-learning-style="summary">الملخص</button>
+                            <button class="learning-style-option" type="button"
+                                data-learning-style="video">الفيديو</button>
+                            <button class="learning-style-option" type="button" data-learning-style="assistant">المساعد
+                                الذكي</button>
+                            <button class="learning-style-option" type="button" data-learning-style="practice">التدريب
+                                والأسئلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- زر الشات العائم -->
+    <button id="chatToggleBtn" class="chat-fab" title="اسأل المساعد الذكي" data-i18n-title="chatToggleTitle"
+        aria-label="اسأل المساعد الذكي" data-i18n-label="chatToggleTitle">
+        <span class="chat-fab-icon" aria-hidden="true">✦</span>
+        <span data-i18n="chatToggle">المساعد الذكي</span>
+    </button>
+
+    <!-- نافذة الشات -->
+    <aside id="chatWidget" class="chat-widget hidden">
+        <div class="chat-header">
+            <div>
+                <strong data-i18n="chatTitle">المساعد الذكي للمنهج</strong>
+                <small id="chatContextLabel">عام - كل المنهج</small>
+            </div>
+            <div class="chat-header-actions">
+                <button id="fullscreenChatBtn" class="icon-btn" type="button" title="ملء الشاشة" aria-label="ملء الشاشة"
+                    data-i18n-title="fullscreen" data-i18n-label="fullscreen">⛶</button>
+                <button id="closeChatBtn" class="icon-btn" type="button" title="إغلاق المساعد"
+                    aria-label="إغلاق المساعد" data-i18n-title="closeChat" data-i18n-label="closeChat">✕</button>
+            </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="msg bot" data-i18n="chatWelcome">
+                أهلاً بك! اسألني أي سؤال يخص دروس المنهج وسأجيبك مباشرة من محتوى المادة.
+            </div>
+        </div>
+
+        <form id="chatForm" class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." data-i18n-placeholder="chatPlaceholder"
+                autocomplete="off" required />
+            <button type="submit" class="btn btn-primary" data-i18n="send">إرسال</button>
+        </form>
+    </aside>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
